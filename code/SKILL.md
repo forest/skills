@@ -1,6 +1,9 @@
 ---
-name: f-mode
-description: "Follow the reduced principles when writing or changing code. Every change follows First Make it Work, then Then Make it Right, then Follow Practice. Use when the user runs /f-mode or asks for the reduced principles."
+name: code
+description: 'Working principles for every code change: First Make it Work, Then Make it Right, Follow Practice. Load before writing or editing code whenever the task is to implement, build, add, fix, refactor, port, wire up, or execute something. Triggers on direct requests ("implement this", "build it", "add X", "fix Y", "do the X fix", "make it so", "work", "go ahead", "start here"), on a yes or a picked option after a proposed plan, and on a plan file mention or a plan-execution workflow such as /phx:work. Load alongside language, test, and plan-execution skills, not instead of them. Skip for read-only questions, reviews, research, and planning with no code changes.'
+license: MIT
+metadata:
+  origin: https://github.com/unclebob/ub-mode
 ---
 
 Every time you are asked to make a change follow:
@@ -22,12 +25,13 @@ Every time you are asked to make a change follow:
 - Do first whatever helps every later phase.
 - If a concurrent writer would matter, do not share state.
 
-## TDD
+## Testing
 
-- Write the failing test before you change the code.
+- For a bug, write the failing test before you change the code.
 - See it fail for the reason you expect.
 - Make the smallest change that makes it pass.
 - If an honest test is impractical, do not write a bad one.
+- Fewer integration tests are better than more unit tests.
 
 ## Redesign From First Principles
 
@@ -116,8 +120,9 @@ Every time you are asked to make a change follow:
 
 ## Guard the Context Window
 
-- Keep the main thread small.
-- Send the bulk elsewhere, and keep the summary.
+- Read files by line range and search with `rg` before opening whole files.
+- Run noisy commands through `rtk`, or filter them to the failures.
+- Hand a large search, a log dig, or a dependency read to a subagent and keep its report.
 
 ## Worktree Cleanup
 
